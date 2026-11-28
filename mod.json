@@ -1,0 +1,20 @@
+{
+	"geode": "5.11.2",
+	"gd": {
+		"win": "2.2081"
+	},
+	"id": "erfigne.prism-hack",
+	"name": "Prism Hack",
+	"version": "v0.7.0",
+	"developer": "Erfigne",
+	"description": "Mod menu con interfaz de cristal estilo Prism",
+	"early-load": true,
+	"tags": ["gameplay", "enhancement", "utility", "interface", "cheat"],
+	"resources": {
+		"files": [
+			"resources/Inter-Medium.ttf",
+			"resources/Inter-Bold.ttf",
+			"resources/fa-solid-900.ttf"
+		]
+	}
+}
