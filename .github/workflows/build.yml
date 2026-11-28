@@ -46,6 +46,8 @@ jobs:
         with:
           sdk: given
           bindings-ref: b655cf6a60037c82001a790c6871f69cbce4a784
+          # build codegen from the SDK sources so it matches Geode v5
+          configure-args: -DSKIP_BUILDING_CODEGEN=OFF
 
       - uses: actions/upload-artifact@v4
         with:
