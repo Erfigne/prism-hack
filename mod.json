@@ -5,10 +5,9 @@
 	},
 	"id": "erfigne.prism-hack",
 	"name": "Prism Hack",
-	"version": "v0.8.0",
+	"version": "v0.8.1",
 	"developer": "Erfigne",
 	"description": "Mod menu con interfaz de cristal estilo Prism",
-	"early-load": true,
 	"tags": ["gameplay", "enhancement", "utility", "interface", "cheat"],
 	"resources": {
 		"files": [
