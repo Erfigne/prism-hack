@@ -18,22 +18,26 @@ namespace prism::ui {
         auto& io = ImGui::GetIO();
         auto dir = Mod::get()->getResourcesDir();
 
-        auto regularPath = (dir / "Inter-Medium.ttf").string();
-        auto boldPath = (dir / "Inter-Bold.ttf").string();
-        auto iconPath = (dir / "fa-solid-900.ttf").string();
+        auto regularFile = dir / "Inter-Medium.ttf";
+        auto boldFile = dir / "Inter-Bold.ttf";
+        auto iconFile = dir / "fa-solid-900.ttf";
+        bool hasIcons = iconFile.exists();
+        auto regularPath = regularFile.string();
+        auto boldPath = boldFile.string();
+        auto iconPath = iconFile.string();
 
         static const ImWchar iconRanges[] = { ICON_MIN_FA, ICON_MAX_16_FA, 0 };
 
-        auto addWithIcons = [&](std::string const& path, float size) -> ImFont* {
+        auto addWithIcons = [&](std::string const& path, bool exists, float size) -> ImFont* {
             ImFont* font = nullptr;
-            if (std::filesystem::exists(path)) {
+            if (exists) {
                 font = io.Fonts->AddFontFromFileTTF(path.c_str(), size);
             }
             if (!font) {
                 log::warn("Prism Hack: could not load font {}, using default", path);
                 font = io.Fonts->AddFontDefault();
             }
-            if (std::filesystem::exists(iconPath)) {
+            if (hasIcons) {
                 ImFontConfig cfg;
                 cfg.MergeMode = true;
                 cfg.PixelSnapH = true;
@@ -44,8 +48,8 @@ namespace prism::ui {
             return font;
         };
 
-        fonts().regular = addWithIcons(regularPath, 16.f);
-        fonts().bold = addWithIcons(boldPath, 17.f);
+        fonts().regular = addWithIcons(regularPath, regularFile.exists(), 16.f);
+        fonts().bold = addWithIcons(boldPath, boldFile.exists(), 17.f);
         io.FontDefault = fonts().regular;
     }
 

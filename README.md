@@ -1,6 +1,6 @@
 # Prism Hack
 
-Mod menu para Geometry Dash (Geode, Windows, GD 2.2081) con interfaz de cristal azul.
+Mod menu para Geometry Dash (Geode, Windows, GD 2.2091) con interfaz de cristal azul.
 
 ## Compilar
 Cada `push` compila el mod en GitHub Actions. El `.geode` aparece en la pestaña **Actions** →

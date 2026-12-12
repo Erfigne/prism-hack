@@ -43,9 +43,9 @@ class $modify(PrismPlayLayer, PlayLayer) {
         int origZ2 = 0;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
         prism::startpos::clear();
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
         prism::startpos::sortAndSync(this);
 
         prism::state::resetSession();

@@ -5,6 +5,7 @@
 #include "../core/Options.hpp"
 #include "../ui/Menu.hpp"
 
+#include <asp/fs/fs.hpp>
 #include <ctime>
 
 using namespace geode::prelude;
@@ -75,10 +76,9 @@ namespace prism {
                          });
     }
 
-    static std::filesystem::path screenshotDir() {
+    static asp::fs::Path screenshotDir() {
         auto dir = Mod::get()->getSaveDir() / "screenshots";
-        std::error_code ec;
-        std::filesystem::create_directories(dir, ec);
+        (void)asp::fs::createDirAll(dir);
         return dir;
     }
 

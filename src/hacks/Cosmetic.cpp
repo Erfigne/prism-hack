@@ -171,7 +171,7 @@ class $modify(PrismHardStreak, HardStreak) {
 };
 
 class $modify(PrismGameObject, GameObject) {
-    void addGlow(gd::string frame) {
+    void addGlow(std::string frame) {
         static auto& noGlow = opt("cosmetic.no-glow");
         if (noGlow.on) return;
         GameObject::addGlow(frame);

@@ -1,3 +1,6 @@
+# v0.8.0
+- Ahora para Geometry Dash 2.2091 (Geode v6.1.0)
+
 # v0.7.0
 - Bypass: Slider Limit
 - Cosmetic: Player on Top

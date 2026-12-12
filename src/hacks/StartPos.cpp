@@ -47,9 +47,8 @@ namespace prism::startpos {
         s_index = next;
 
         if (pl->m_isPracticeMode) pl->removeAllCheckpoints();
-        pl->m_currentCheckpoint = nullptr;
-        pl->m_isTestMode = s_index != -1;
-        pl->setStartPosObject(s_index == -1 ? nullptr : s_list[s_index].data());
+        // also updates m_isTestMode
+        pl->setActiveStartPosObject(s_index == -1 ? nullptr : s_list[s_index].data());
         pl->resetLevel();
         pl->startMusic();
         return true;

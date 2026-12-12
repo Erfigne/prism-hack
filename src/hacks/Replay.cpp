@@ -5,6 +5,7 @@
 
 #include "../core/Options.hpp"
 
+#include <asp/fs/fs.hpp>
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
@@ -35,14 +36,13 @@ namespace prism::replay {
     size_t inputCount() { return s_inputs.size(); }
     size_t playIndex() { return s_playIndex; }
 
-    static std::filesystem::path folder() {
+    static asp::fs::Path folder() {
         auto dir = Mod::get()->getSaveDir() / "replays";
-        std::error_code ec;
-        std::filesystem::create_directories(dir, ec);
+        (void)asp::fs::createDirAll(dir);
         return dir;
     }
 
-    static std::filesystem::path currentFile() {
+    static asp::fs::Path currentFile() {
         static auto& name = opt("replay.filename");
         std::string n = name.text.empty() ? "replay" : name.text;
         for (auto& c : n) {
@@ -116,7 +116,7 @@ namespace prism::replay {
 
     bool save(bool notify) {
         auto path = currentFile();
-        std::ofstream out(path, std::ios::trunc);
+        std::ofstream out(path.native(), std::ios::trunc);
         if (!out) {
             if (notify) Notification::create("No se pudo guardar el replay", NotificationIcon::Error)->show();
             return false;
@@ -134,7 +134,7 @@ namespace prism::replay {
 
     void load() {
         auto path = currentFile();
-        std::ifstream in(path);
+        std::ifstream in(path.native());
         if (!in) {
             Notification::create("No existe ese replay", NotificationIcon::Error)->show();
             return;
@@ -171,8 +171,7 @@ namespace prism::replay {
 
     void remove() {
         auto path = currentFile();
-        std::error_code ec;
-        if (std::filesystem::remove(path, ec)) {
+        if (path.exists() && asp::fs::remove(path).isOk()) {
             Notification::create("Replay borrado", NotificationIcon::Success)->show();
         } else {
             Notification::create("No existe ese replay", NotificationIcon::Error)->show();
