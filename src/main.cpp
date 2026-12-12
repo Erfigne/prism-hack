@@ -81,22 +81,25 @@ $on_mod(Loaded) {
     // build every option (and load their saved values)
     prism::Registry::get();
 
-    ImGuiCocos::get()
-        .setup([] {
-            prism::ui::applyStyle();
-            prism::ui::loadFonts();
-        })
-        .draw([] {
-            prism::ui::frame();
-        });
+    // wait until the game (and its OpenGL context) is running before touching ImGui
+    Loader::get()->queueInMainThread([] {
+        ImGuiCocos::get()
+            .setup([] {
+                prism::ui::applyStyle();
+                prism::ui::loadFonts();
+            })
+            .draw([] {
+                prism::ui::frame();
+            });
 
-    // ImGui stays visible all the time (it also draws the status labels);
-    // the menu itself has its own open/closed state.
-    ImGuiCocos::get().setVisible(true);
-    ImGuiCocos::get().setInputMode(ImGuiCocos::InputMode::Default);
+        // ImGui stays visible all the time (it also draws the status labels);
+        // the menu itself has its own open/closed state.
+        ImGuiCocos::get().setVisible(true);
+        ImGuiCocos::get().setInputMode(ImGuiCocos::InputMode::Default);
 
-    prism::applyFpsBypass();
-    if (prism::opt("universal.thread-priority").on) prism::win32::setHighPriority(true);
+        prism::applyFpsBypass();
+        if (prism::opt("universal.thread-priority").on) prism::win32::setHighPriority(true);
+    });
 }
 
 $execute {
